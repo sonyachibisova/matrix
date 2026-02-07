@@ -1,0 +1,34 @@
+#include "../s21_matrix.h"
+
+int s21_create_matrix(int rows, int columns, matrix_t *result) {
+    if (rows <= 0 || columns <= 0 || result == NULL) {
+        return 1; 
+    }
+    
+    result->rows = rows;
+    result->columns = columns;
+    result->matrix = NULL;
+    
+    result->matrix = (double **)malloc(rows * sizeof(double *));
+    if (result->matrix == NULL) {
+        result->rows = 0;
+        result->columns = 0;
+        return 1;  
+    }
+    
+    for (int i = 0; i < rows; i++) {
+        result->matrix[i] = (double *)malloc(columns * sizeof(double));
+        if (result->matrix[i] == NULL) {
+            for (int j = 0; j < i; j++) {
+                free(result->matrix[j]);
+            }
+            free(result->matrix);
+            result->matrix = NULL;
+            result->rows = 0;
+            result->columns = 0;
+            return 1;  
+        }
+    }
+    
+    return 0;  
+}
