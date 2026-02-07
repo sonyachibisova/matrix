@@ -3,6 +3,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 
 #define SUCCESS 1
 #define FAILURE 0
@@ -26,7 +27,13 @@ int s21_calc_complements(matrix_t *A, matrix_t *result);
 int s21_determinant(matrix_t *A, double *result);
 int s21_inverse_matrix(matrix_t *A, matrix_t *result);
 
-int is_matrix_valid(matrix_t *A);
+int is_matrix_valid(const matrix_t *A);
 int matrix_add_sub(matrix_t *A, matrix_t *B, matrix_t *result, int is_addition);
+int copy_matrix(const matrix_t *src, matrix_t *dst);
+double gaussian_determinant(matrix_t *A);
+int get_minor(const matrix_t *A, int row_to_remove, int col_to_remove, matrix_t *minor);
+int inverse_1x1(const matrix_t *A, matrix_t *result);
+int inverse_general(matrix_t *A, matrix_t *result);
+
 
 #endif 

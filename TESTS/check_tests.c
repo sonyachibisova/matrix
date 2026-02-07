@@ -18,6 +18,24 @@ Suite* s21_matrix_suite(void) {
     TCase* tc_sub = tcase_sub_matrix();
     suite_add_tcase(s, tc_sub);
 
+    TCase* tc_mult_num = tcase_mult_number();
+    suite_add_tcase(s, tc_mult_num);
+
+    TCase* tc_mult_mat = tcase_mult_matrix();
+    suite_add_tcase(s, tc_mult_mat);
+
+    TCase* tc_transpose = tcase_transpose();
+    suite_add_tcase(s, tc_transpose);
+
+    TCase* tc_det = tcase_determinant();
+    suite_add_tcase(s, tc_det);
+
+    TCase* tc_complements = tcase_calc_complements();
+    suite_add_tcase(s, tc_complements);
+
+    TCase* tc_inverse = tcase_inverse_matrix();
+    suite_add_tcase(s, tc_inverse);
+
     
     return s;
 }

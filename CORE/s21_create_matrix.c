@@ -2,6 +2,11 @@
 
 int s21_create_matrix(int rows, int columns, matrix_t *result) {
     if (rows <= 0 || columns <= 0 || result == NULL) {
+        if (result != NULL) {
+            result->matrix = NULL;
+            result->rows = 0;
+            result->columns = 0;
+        }
         return 1; 
     }
     
